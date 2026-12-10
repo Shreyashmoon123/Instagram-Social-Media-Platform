@@ -1,0 +1,86 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: #fafafa;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 350px;
+}
+
+.auth-card {
+  background: white;
+  border: 1px solid #dbdbdb;
+  padding: 35px 30px;
+  text-align: center;
+}
+
+.brand {
+  font-family: cursive;
+  font-size: 42px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #737373;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.auth-input {
+  height: 42px;
+  font-size: 13px;
+  background: #fafafa;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+}
+
+.auth-input:focus {
+  box-shadow: none;
+  border-color: #a8a8a8;
+}
+
+.register-button {
+  background: #0095f6;
+  color: white;
+  font-weight: 600;
+  height: 35px;
+  font-size: 14px;
+}
+
+.register-button:hover {
+  background: #1877f2;
+  color: white;
+}
+
+.register-button:disabled {
+  opacity: 0.6;
+}
+
+.login-link {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #0095f6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.error-message {
+  color: #ed4956;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  color: #198754;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

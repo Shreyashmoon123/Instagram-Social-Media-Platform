@@ -1,0 +1,129 @@
+
+<div class="notifications-page">
+  <div class="notifications-header">
+    <div>
+      <h2>Notifications</h2>
+      <p>Stay updated with your Instagram activity.</p>
+    </div>
+
+    <div class="unread-counter">
+      {{ unreadCount }} Unread
+    </div>
+  </div>
+
+  <div class="notifications-card">
+    <div class="notification-toolbar">
+      <div class="notification-tabs">
+        <button
+          type="button"
+          [class.active]="activeTab === 'all'"
+          (click)="setTab('all')">
+          All
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeTab === 'unread'"
+          (click)="setTab('unread')">
+          Unread
+          <span *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mark-all-button"
+        [disabled]="markingAll || unreadCount === 0"
+        (click)="markAllAsRead()">
+        {{ markingAll ? 'Please wait...' : 'Mark all as read' }}
+      </button>
+    </div>
+
+    <div class="feedback error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="feedback success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner-border spinner-border-sm"></div>
+      Loading notifications...
+    </div>
+
+    <div
+      class="notification-list"
+      *ngIf="!loading && displayedNotifications.length > 0">
+
+      <div
+        class="notification-item"
+        *ngFor="let notification of displayedNotifications"
+        [class.unread]="!notification.isRead">
+
+        <div class="notification-user">
+          <img
+            *ngIf="notification.actorProfileImageUrl"
+            [src]="notification.actorProfileImageUrl"
+            [alt]="notification.actorUserName">
+
+          <div
+            class="avatar-placeholder"
+            *ngIf="!notification.actorProfileImageUrl">
+            {{ getInitial(notification.actorUserName) }}
+          </div>
+        </div>
+
+        <div class="notification-content">
+          <p>
+            <strong>{{ notification.actorUserName || 'Someone' }}</strong>
+            {{ getNotificationMessage(notification) }}
+          </p>
+
+          <small>{{ getNotificationDate(notification.createdAt) }}</small>
+        </div>
+
+        <div class="notification-actions">
+          <button
+            type="button"
+            class="read-button"
+            *ngIf="!notification.isRead"
+            [disabled]="actionId === notification.id"
+            (click)="markAsRead(notification)">
+            {{ actionId === notification.id ? 'Wait...' : 'Mark read' }}
+          </button>
+
+          <span class="read-indicator" *ngIf="notification.isRead">
+            Read
+          </span>
+
+          <button
+            type="button"
+            class="delete-button"
+            title="Delete notification"
+            [disabled]="actionId === notification.id"
+            (click)="deleteNotification(notification)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="!loading && displayedNotifications.length === 0">
+
+      <i class="bi bi-bell"></i>
+
+      <h3>
+        {{ activeTab === 'unread' ? 'No unread notifications' : 'No notifications yet' }}
+      </h3>
+
+      <p>
+        {{ activeTab === 'unread'
+          ? 'You are all caught up!'
+          : 'Your activity notifications will appear here.' }}
+      </p>
+    </div>
+  </div>
+</div>

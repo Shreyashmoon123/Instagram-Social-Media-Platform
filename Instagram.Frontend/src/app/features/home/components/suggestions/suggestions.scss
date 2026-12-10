@@ -1,0 +1,62 @@
+.suggestions {
+  width: 100%;
+  padding-top: 10px;
+}
+
+.current-user,
+.suggestion-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.current-user img,
+.suggestion-user img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.current-user div,
+.user-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 13px;
+}
+
+.current-user small,
+.user-details small {
+  color: #737373;
+  font-size: 11px;
+}
+
+.current-user button,
+.suggestion-user button,
+.suggestion-heading button {
+  border: none;
+  background: transparent;
+  color: #0095f6;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.suggestion-heading {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0 18px;
+  font-size: 13px;
+}
+
+.suggestion-heading strong {
+  color: #737373;
+}
+
+.footer {
+  color: #c7c7c7;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 35px;
+}

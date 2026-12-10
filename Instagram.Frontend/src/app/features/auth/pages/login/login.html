@@ -1,0 +1,74 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1 class="brand">Instagram</h1>
+
+      <p class="subtitle">
+        Log in to see photos and videos from your friends.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <input
+            type="text"
+            class="form-control auth-input"
+            placeholder="Email or username"
+            formControlName="emailOrUserName"
+          />
+
+          <small
+            class="text-danger"
+            *ngIf="loginForm.controls.emailOrUserName.touched &&
+                   loginForm.controls.emailOrUserName.invalid">
+            Email or username is required.
+          </small>
+        </div>
+
+        <div class="mb-3">
+          <input
+            type="password"
+            class="form-control auth-input"
+            placeholder="Password"
+            formControlName="password"
+          />
+
+          <small
+            class="text-danger"
+            *ngIf="loginForm.controls.password.touched &&
+                   loginForm.controls.password.invalid">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn login-button w-100"
+          [disabled]="loading">
+
+          {{ loading ? 'Logging in...' : 'Log in' }}
+        </button>
+
+      </form>
+
+      <div class="divider">
+        <span></span>
+        <small>OR</small>
+        <span></span>
+      </div>
+
+      <p class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Sign up</a>
+      </p>
+    </div>
+
+    <div class="footer-card">
+      <p>Instagram Project</p>
+    </div>
+  </div>
+</div>

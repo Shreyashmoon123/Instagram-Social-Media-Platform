@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Instagram.API/Instagram.API.csproj" />
+  <Project Path="Instagram.Application/Instagram.Application.csproj" />
+  <Project Path="Instagram.Domain/Instagram.Domain.csproj" />
+  <Project Path="Instagram.Infrastructure/Instagram.Infrastructure.csproj" />
+</Solution>

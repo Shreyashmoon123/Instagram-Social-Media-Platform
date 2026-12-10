@@ -1,0 +1,193 @@
+
+<div class="follow-page">
+  <div class="page-header">
+    <h2>Connections</h2>
+    <p>Manage your followers, following and requests.</p>
+  </div>
+
+  <div class="follow-card">
+    <div class="follow-tabs">
+      <button
+        type="button"
+        [class.active]="activeTab === 'followers'"
+        (click)="setTab('followers')">
+        Followers
+        <span>{{ followers.length }}</span>
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeTab === 'following'"
+        (click)="setTab('following')">
+        Following
+        <span>{{ following.length }}</span>
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeTab === 'requests'"
+        (click)="setTab('requests')">
+        Requests
+        <span>{{ requests.length }}</span>
+      </button>
+    </div>
+
+    <div class="feedback error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="feedback success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <ng-container *ngIf="activeTab === 'followers'">
+      <div class="loading-state" *ngIf="loadingFollowers">
+        <div class="spinner-border spinner-border-sm"></div>
+        Loading followers...
+      </div>
+
+      <div
+        class="user-list"
+        *ngIf="!loadingFollowers && followers.length > 0">
+
+        <div class="user-item" *ngFor="let user of followers">
+          <div class="user-info">
+            <img
+              *ngIf="user.profileImageUrl"
+              [src]="user.profileImageUrl"
+              [alt]="user.userName">
+
+            <div class="avatar-placeholder" *ngIf="!user.profileImageUrl">
+              {{ getInitial(user.userName) }}
+            </div>
+
+            <div class="user-details">
+              <strong>{{ user.userName }}</strong>
+              <span>{{ user.fullName }}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="follow-button"
+            [class.following-button]="user.isFollowing"
+            [disabled]="actionUserId === user.userId"
+            (click)="toggleFollow(user)">
+            <ng-container *ngIf="actionUserId !== user.userId">
+              {{ user.isFollowing ? 'Following' : 'Follow Back' }}
+            </ng-container>
+            <ng-container *ngIf="actionUserId === user.userId">
+              Please wait...
+            </ng-container>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!loadingFollowers && followers.length === 0">
+        <i class="bi bi-people"></i>
+        <h3>No followers yet</h3>
+        <p>When people follow you, they will appear here.</p>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'following'">
+      <div class="loading-state" *ngIf="loadingFollowing">
+        <div class="spinner-border spinner-border-sm"></div>
+        Loading following...
+      </div>
+
+      <div
+        class="user-list"
+        *ngIf="!loadingFollowing && following.length > 0">
+
+        <div class="user-item" *ngFor="let user of following">
+          <div class="user-info">
+            <img
+              *ngIf="user.profileImageUrl"
+              [src]="user.profileImageUrl"
+              [alt]="user.userName">
+
+            <div class="avatar-placeholder" *ngIf="!user.profileImageUrl">
+              {{ getInitial(user.userName) }}
+            </div>
+
+            <div class="user-details">
+              <strong>{{ user.userName }}</strong>
+              <span>{{ user.fullName }}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="follow-button following-button"
+            [disabled]="actionUserId === user.userId"
+            (click)="toggleFollow(user)">
+            {{ actionUserId === user.userId ? 'Please wait...' : 'Following' }}
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!loadingFollowing && following.length === 0">
+        <i class="bi bi-person-plus"></i>
+        <h3>Not following anyone</h3>
+        <p>People you follow will appear here.</p>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'requests'">
+      <div class="loading-state" *ngIf="loadingRequests">
+        <div class="spinner-border spinner-border-sm"></div>
+        Loading requests...
+      </div>
+
+      <div
+        class="request-list"
+        *ngIf="!loadingRequests && requests.length > 0">
+
+        <div class="request-item" *ngFor="let request of requests">
+          <div class="user-info">
+            <div class="avatar-placeholder">
+              {{ getInitial(request.requesterUserName) }}
+            </div>
+
+            <div class="user-details">
+              <strong>{{ request.requesterUserName }}</strong>
+              <span>Requested to follow you</span>
+              <small>{{ getRequestDate(request.createdAt) }}</small>
+            </div>
+          </div>
+
+          <div class="request-actions">
+            <button
+              type="button"
+              class="accept-button"
+              [disabled]="actionRequestId === request.id"
+              (click)="acceptRequest(request)">
+              Accept
+            </button>
+
+            <button
+              type="button"
+              class="reject-button"
+              [disabled]="actionRequestId === request.id"
+              (click)="rejectRequest(request)">
+              Reject
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!loadingRequests && requests.length === 0">
+        <i class="bi bi-person-check"></i>
+        <h3>No pending requests</h3>
+        <p>New follow requests will appear here.</p>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,149 @@
+
+<div class="explore-container">
+  <div class="explore-header">
+    <div>
+      <h2>Explore</h2>
+      <p>Discover posts and people</p>
+    </div>
+  </div>
+
+  <div class="explore-tabs">
+    <button
+      type="button"
+      [class.active]="activeTab === 'posts'"
+      (click)="setTab('posts')">
+      <i class="bi bi-grid-3x3"></i>
+      Posts
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeTab === 'users'"
+      (click)="setTab('users')">
+      <i class="bi bi-people"></i>
+      Suggested Users
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeTab === 'popular'"
+      (click)="setTab('popular')">
+      <i class="bi bi-fire"></i>
+      Popular
+    </button>
+  </div>
+
+  <div *ngIf="isLoading && posts.length === 0 && suggestedUsers.length === 0" class="loading-state">
+    <div class="spinner-border text-secondary"></div>
+    <p>Loading Explore...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-state">
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="retry-btn" (click)="loadData()">Try Again</button>
+  </div>
+
+  <ng-container *ngIf="!errorMessage">
+
+    <ng-container *ngIf="activeTab === 'posts' || activeTab === 'popular'">
+      <div class="posts-grid" *ngIf="posts.length > 0">
+        <a
+          class="post-card"
+          *ngFor="let post of posts"
+          [routerLink]="['/post', post.id]">
+
+          <ng-container *ngIf="getMediaUrl(post); else noMedia">
+            <video
+              *ngIf="isVideo(post)"
+              [src]="getMediaUrl(post)"
+              muted
+              playsinline>
+            </video>
+
+            <img
+              *ngIf="!isVideo(post)"
+              [src]="getMediaUrl(post)"
+              [alt]="post.caption || 'Explore post'">
+          </ng-container>
+
+          <ng-template #noMedia>
+            <div class="no-media">
+              <i class="bi bi-image"></i>
+            </div>
+          </ng-template>
+
+          <div class="post-overlay">
+            <span>
+              <i class="bi bi-heart-fill"></i>
+              {{ post.likeCount }}
+            </span>
+            <span>
+              <i class="bi bi-chat-fill"></i>
+              {{ post.commentCount }}
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <div class="empty-state" *ngIf="!isLoading && posts.length === 0">
+        <i class="bi bi-images"></i>
+        <h4>No posts available</h4>
+        <p>Check back later for new posts.</p>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'users'">
+      <div class="users-grid" *ngIf="suggestedUsers.length > 0">
+        <div class="user-card" *ngFor="let user of suggestedUsers">
+          <div class="user-avatar">
+            <img
+              *ngIf="user.profileImageUrl"
+              [src]="user.profileImageUrl"
+              [alt]="user.userName">
+
+            <span *ngIf="!user.profileImageUrl">
+              {{ getInitial(user.userName) }}
+            </span>
+          </div>
+
+          <div class="user-info">
+            <h4>{{ user.userName }}</h4>
+            <p>{{ getUserName(user) }}</p>
+            <small *ngIf="user.bio">{{ user.bio }}</small>
+          </div>
+
+          <span class="following-label" *ngIf="user.isFollowing">
+            Following
+          </span>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="!isLoading && suggestedUsers.length === 0">
+        <i class="bi bi-people"></i>
+        <h4>No suggestions available</h4>
+        <p>New people will appear here.</p>
+      </div>
+    </ng-container>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button
+        type="button"
+        (click)="previousPage()"
+        [disabled]="!hasPreviousPage || isLoading">
+        <i class="bi bi-chevron-left"></i>
+        Previous
+      </button>
+
+      <span>Page {{ pageNumber }} of {{ totalPages }}</span>
+
+      <button
+        type="button"
+        (click)="nextPage()"
+        [disabled]="!hasNextPage || isLoading">
+        Next
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+
+  </ng-container>
+</div>

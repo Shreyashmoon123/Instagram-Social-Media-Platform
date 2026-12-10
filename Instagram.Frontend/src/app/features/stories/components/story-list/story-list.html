@@ -1,0 +1,207 @@
+
+<section class="stories-section">
+  <div class="stories-container">
+
+    <button
+      class="create-story-item"
+      type="button"
+      (click)="openCreateStory()"
+    >
+      <div class="create-story-avatar">
+        <i class="bi bi-plus-lg"></i>
+      </div>
+      <span>Your story</span>
+    </button>
+
+    <div *ngIf="loading" class="stories-message">
+      Loading stories...
+    </div>
+
+    <div *ngIf="errorMessage" class="stories-message error">
+      {{ errorMessage }}
+      <button type="button" (click)="loadStories()">Retry</button>
+    </div>
+
+    <button
+      class="story-item"
+      type="button"
+      *ngFor="let group of storyGroups"
+      (click)="openStory(group)"
+    >
+      <div class="story-ring" [class.seen]="!group.hasUnseenStory">
+        <img
+          *ngIf="group.profileImageUrl"
+          [src]="group.profileImageUrl"
+          [alt]="group.userName"
+          class="story-avatar"
+        >
+
+        <div
+          *ngIf="!group.profileImageUrl"
+          class="story-avatar story-placeholder"
+        >
+          {{ getInitial(group.userName) }}
+        </div>
+      </div>
+
+      <span class="story-username">{{ group.userName }}</span>
+    </button>
+
+    <div
+      *ngIf="!loading && !errorMessage && storyGroups.length === 0"
+      class="stories-message"
+    >
+      No active stories available.
+    </div>
+
+  </div>
+
+  <p *ngIf="createSuccess" class="create-success">
+    {{ createSuccess }}
+  </p>
+</section>
+
+<div
+  class="create-story-overlay"
+  *ngIf="showCreateStory"
+  (click)="closeCreateStory()"
+>
+  <div class="create-story-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Create Story</h3>
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeCreateStory()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="publishStory()">
+      <label for="mediaUrl">Image or Video URL</label>
+      <input
+        id="mediaUrl"
+        type="url"
+        name="mediaUrl"
+        [(ngModel)]="mediaUrl"
+        placeholder="https://example.com/image.jpg"
+        required
+      >
+
+      <label for="mediaType">Media Type</label>
+      <select
+        id="mediaType"
+        name="mediaType"
+        [(ngModel)]="mediaType"
+      >
+        <option value="image">Image</option>
+        <option value="video">Video</option>
+      </select>
+
+      <div *ngIf="mediaUrl.trim()" class="media-preview">
+        <img
+          *ngIf="mediaType === 'image'"
+          [src]="mediaUrl"
+          alt="Story preview"
+        >
+
+        <video
+          *ngIf="mediaType === 'video'"
+          [src]="mediaUrl"
+          controls
+        ></video>
+      </div>
+
+      <p *ngIf="createError" class="create-error">
+        {{ createError }}
+      </p>
+
+      <button
+        type="submit"
+        class="publish-button"
+        [disabled]="creatingStory"
+      >
+        {{ creatingStory ? 'Publishing...' : 'Share Story' }}
+      </button>
+    </form>
+  </div>
+</div>
+
+<div
+  class="story-viewer-overlay"
+  *ngIf="activeStory as story"
+  (click)="closeStory()"
+>
+  <div class="story-viewer" (click)="$event.stopPropagation()">
+
+    <div class="story-progress">
+      <div
+        class="progress-segment"
+        *ngFor="let item of allStories; let i = index"
+        [class.completed]="i < activeStoryIndex"
+        [class.current]="i === activeStoryIndex"
+      ></div>
+    </div>
+
+    <div class="viewer-header">
+      <div class="viewer-user">
+        <img
+          *ngIf="story.profileImageUrl"
+          [src]="story.profileImageUrl"
+          [alt]="story.userName"
+        >
+
+        <div *ngIf="!story.profileImageUrl" class="viewer-placeholder">
+          {{ getInitial(story.userName) }}
+        </div>
+
+        <div>
+          <strong>{{ story.userName }}</strong>
+          <small>{{ story.createdAt | date:'short' }}</small>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="close-viewer"
+        (click)="closeStory()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="story-media">
+      <video
+        *ngIf="story.mediaType.toLowerCase() === 'video'"
+        [src]="story.mediaUrl"
+        controls
+        autoplay
+      ></video>
+
+      <img
+        *ngIf="story.mediaType.toLowerCase() !== 'video'"
+        [src]="story.mediaUrl"
+        alt="Story"
+      >
+    </div>
+
+    <button
+      type="button"
+      class="viewer-navigation previous"
+      (click)="previousStory()"
+      [disabled]="activeStoryIndex === 0"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button
+      type="button"
+      class="viewer-navigation next"
+      (click)="nextStory()"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+  </div>
+</div>

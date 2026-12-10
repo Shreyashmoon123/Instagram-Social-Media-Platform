@@ -1,0 +1,14 @@
+
+.app-content {
+  margin-left: 245px;
+  min-height: 100vh;
+  width: calc(100% - 245px);
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: 65px;
+  }
+}

@@ -1,0 +1,35 @@
+<div class="suggestions">
+
+  <div class="current-user">
+    <img src="https://i.pravatar.cc/150?img=12" alt="Profile">
+
+    <div>
+      <strong>your_username</strong>
+      <small>Your profile</small>
+    </div>
+
+    <button>Switch</button>
+  </div>
+
+  <div class="suggestion-heading">
+    <strong>Suggested for you</strong>
+    <button>See All</button>
+  </div>
+
+  <div class="suggestion-user" *ngFor="let user of suggestions">
+    <img [src]="user.image" [alt]="user.userName">
+
+    <div class="user-details">
+      <strong>{{ user.userName }}</strong>
+      <small>Suggested for you</small>
+    </div>
+
+    <button>Follow</button>
+  </div>
+
+  <div class="footer">
+    About · Help · Press · API · Jobs · Privacy · Terms
+    <p>© 2026 INSTAGRAM PROJECT</p>
+  </div>
+
+</div>

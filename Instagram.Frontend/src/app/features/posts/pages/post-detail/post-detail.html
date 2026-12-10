@@ -1,0 +1,124 @@
+
+<div class="post-detail-page">
+  <div class="detail-topbar">
+    <a routerLink="/profile" class="back-button">
+      <i class="bi bi-arrow-left"></i>
+      Back to Profile
+    </a>
+    <h2>Post</h2>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner-border"></div>
+    <p>Loading post...</p>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="post-detail-card" *ngIf="post && !loading">
+    <div class="post-media">
+      <ng-container *ngFor="let media of post.media">
+        <video
+          *ngIf="isVideo(media)"
+          [src]="media.mediaUrl"
+          controls
+          playsinline>
+        </video>
+
+        <img
+          *ngIf="!isVideo(media)"
+          [src]="media.mediaUrl"
+          [alt]="post.caption || 'Post image'">
+      </ng-container>
+
+      <div class="no-media" *ngIf="!post.media?.length">
+        <i class="bi bi-image"></i>
+        <p>No media available</p>
+      </div>
+    </div>
+
+    <div class="post-content">
+      <div class="post-user">
+        <div class="user-avatar">
+          {{ post.userName.charAt(0).toUpperCase() }}
+        </div>
+        <div>
+          <strong>{{ post.userName }}</strong>
+          <small>{{ getPostDate(post.createdAt) }}</small>
+        </div>
+      </div>
+
+      <div class="post-caption" *ngIf="post.caption">
+        {{ post.caption }}
+      </div>
+
+      <div class="post-actions">
+        <button
+          type="button"
+          class="like-button"
+          [class.liked]="isLiked"
+          [disabled]="liking"
+          (click)="toggleLike()">
+          <i [class]="isLiked ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
+          {{ isLiked ? 'Liked' : 'Like' }}
+        </button>
+
+        <span class="like-count">
+          {{ likeCount }} {{ likeCount === 1 ? 'like' : 'likes' }}
+        </span>
+      </div>
+
+    
+<div class="comments-section">
+  <h3>Comments</h3>
+
+  <div class="comments-loading" *ngIf="commentsLoading">
+    Loading comments...
+  </div>
+
+  <div class="comment-error" *ngIf="commentError">
+    {{ commentError }}
+  </div>
+
+  <div class="comments-list" *ngIf="!commentsLoading">
+    <div class="comment-item" *ngFor="let comment of comments">
+      <div class="comment-avatar">
+        {{ comment.userName.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="comment-content">
+        <strong>{{ comment.userName }}</strong>
+        <p>{{ comment.content }}</p>
+        <small>{{ getPostDate(comment.createdAt) }}</small>
+      </div>
+    </div>
+
+    <div class="empty-comments" *ngIf="comments.length === 0">
+      No comments yet. Be the first to comment.
+    </div>
+  </div>
+
+  <form class="comment-form" (ngSubmit)="addComment()">
+    <textarea
+      name="commentText"
+      [(ngModel)]="commentText"
+      placeholder="Write a comment..."
+      rows="2"
+      maxlength="1000"
+      required>
+    </textarea>
+
+    <button
+      type="submit"
+      [disabled]="submittingComment || !commentText.trim()">
+      {{ submittingComment ? 'Posting...' : 'Post' }}
+    </button>
+  </form>
+
+  <small class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </small>
+</div>
+

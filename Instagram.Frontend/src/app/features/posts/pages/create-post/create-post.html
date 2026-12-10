@@ -1,0 +1,129 @@
+
+<div class="create-post-page">
+  <div class="create-post-header">
+    <button type="button" class="back-button" (click)="cancel()">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+
+    <h2>Create New Post</h2>
+  </div>
+
+  <div class="create-post-card">
+    <div class="card-heading">
+      <h3>New Post</h3>
+      <p>Share your photos and videos with everyone.</p>
+    </div>
+
+    <form (ngSubmit)="publishPost()">
+
+      <div class="media-section">
+        <div class="section-heading">
+          <label>Media</label>
+
+          <button
+            type="button"
+            class="add-media-button"
+            (click)="addMedia()">
+            <i class="bi bi-plus-lg"></i>
+            Add Media
+          </button>
+        </div>
+
+        <div
+          class="media-item"
+          *ngFor="let item of mediaItems; let i = index">
+
+          <div class="media-item-header">
+            <strong>Media {{ i + 1 }}</strong>
+
+            <button
+              type="button"
+              class="remove-button"
+              (click)="removeMedia(i)">
+              <i class="bi bi-trash"></i>
+              Remove
+            </button>
+          </div>
+
+          <div class="media-input-row">
+            <input
+              type="url"
+              [name]="'mediaUrl' + i"
+              [(ngModel)]="item.mediaUrl"
+              placeholder="Enter image or video URL"
+              required>
+
+            <select
+              [name]="'mediaType' + i"
+              [(ngModel)]="item.mediaType">
+              <option value="Image">Image</option>
+              <option value="Video">Video</option>
+            </select>
+          </div>
+
+          <div
+            class="media-preview"
+            *ngIf="item.mediaUrl && isValidUrl(item.mediaUrl)">
+
+            <img
+              *ngIf="!isVideo(item)"
+              [src]="item.mediaUrl"
+              alt="Media preview">
+
+            <video
+              *ngIf="isVideo(item)"
+              [src]="item.mediaUrl"
+              controls
+              preload="metadata">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="caption-section">
+        <label for="caption">Caption</label>
+
+        <textarea
+          id="caption"
+          name="caption"
+          [(ngModel)]="caption"
+          maxlength="2200"
+          rows="5"
+          placeholder="Write a caption for your post...">
+        </textarea>
+
+        <div class="character-count">
+          {{ caption.length }}/2200
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <div class="success-message" *ngIf="successMessage">
+        <i class="bi bi-check-circle"></i>
+        {{ successMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="publish-button"
+          [disabled]="submitting">
+          <i class="bi bi-send"></i>
+          {{ submitting ? 'Publishing...' : 'Publish Post' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

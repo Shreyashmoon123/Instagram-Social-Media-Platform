@@ -1,0 +1,74 @@
+<article class="post-card">
+  <div class="post-header">
+    <div class="user-info">
+      <img
+        *ngIf="post.profileImageUrl"
+        [src]="post.profileImageUrl"
+        [alt]="post.userName"
+        class="profile-image"
+      >
+
+      <div
+        *ngIf="!post.profileImageUrl"
+        class="profile-placeholder"
+      >
+        {{ post.userName.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="user-details">
+        <strong>{{ post.userName }}</strong>
+        <small>{{ post.createdAt | date:'medium' }}</small>
+      </div>
+    </div>
+
+    <button class="more-button" type="button">
+      <i class="bi bi-three-dots"></i>
+    </button>
+  </div>
+
+  <div class="post-image-container">
+    <img
+      *ngIf="primaryMediaUrl"
+      [src]="primaryMediaUrl"
+      [alt]="post.caption || 'Post image'"
+      class="post-image"
+    >
+
+    <div *ngIf="!primaryMediaUrl" class="no-media">
+      No media available
+    </div>
+  </div>
+
+  <div class="post-actions">
+    <div class="left-actions">
+      <i
+        class="bi"
+        [class.bi-heart-fill]="post.isLikedByCurrentUser"
+        [class.bi-heart]="!post.isLikedByCurrentUser"
+        [class.liked]="post.isLikedByCurrentUser"
+      ></i>
+
+      <i class="bi bi-chat"></i>
+      <i class="bi bi-send"></i>
+    </div>
+
+    <i class="bi bi-bookmark"></i>
+  </div>
+
+  <div class="post-content">
+    <strong>{{ post.likeCount }} likes</strong>
+
+    <p class="caption">
+      <strong>{{ post.userName }}</strong>
+      {{ post.caption }}
+    </p>
+
+    <button
+      *ngIf="post.commentCount > 0"
+      class="comments-button"
+      type="button"
+    >
+      View all {{ post.commentCount }} comments
+    </button>
+  </div>
+</article>

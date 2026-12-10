@@ -1,0 +1,45 @@
+
+<div class="home-layout">
+  <main class="main-content">
+    <section class="feed-section">
+      <app-story-list></app-story-list>
+
+      <div class="posts-container">
+        <div *ngIf="loading && posts.length === 0" class="status-message">
+          Loading your feed...
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+          <button type="button" (click)="retry()">Retry</button>
+        </div>
+
+        <div *ngIf="!loading && !errorMessage && posts.length === 0" class="status-message">
+          No posts available in your feed yet.
+        </div>
+
+        <app-post-card
+          *ngFor="let post of posts"
+          [post]="post"
+        ></app-post-card>
+
+        <div *ngIf="loading && posts.length > 0" class="status-message">
+          Loading more posts...
+        </div>
+
+        <button
+          *ngIf="hasNextPage && !loading"
+          class="load-more-button"
+          type="button"
+          (click)="loadFeed()"
+        >
+          Load More
+        </button>
+      </div>
+    </section>
+
+    <aside class="suggestions-section">
+      <app-suggestions></app-suggestions>
+    </aside>
+  </main>
+</div>

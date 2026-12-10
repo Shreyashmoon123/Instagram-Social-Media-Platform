@@ -1,0 +1,199 @@
+<section class="profile-page">
+  <div *ngIf="loading" class="page-message">Loading profile...</div>
+
+  <div *ngIf="errorMessage" class="alert-message error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert-message success">
+    {{ successMessage }}
+  </div>
+
+  <ng-container *ngIf="profile">
+    <div class="profile-header">
+      <div class="profile-photo-section">
+        <img
+          *ngIf="profile.profileImageUrl"
+          [src]="profile.profileImageUrl"
+          [alt]="profile.userName"
+          class="profile-photo"
+        />
+
+        <div *ngIf="!profile.profileImageUrl" class="profile-photo profile-placeholder">
+          {{ getInitial() }}
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <div class="profile-title-row">
+          <h2>{{ profile.userName }}</h2>
+
+          <div class="profile-actions">
+            <button type="button" class="edit-button" (click)="startEditing()" *ngIf="!editMode">
+              Edit Profile
+            </button>
+
+            <button
+              type="button"
+              class="edit-button"
+              (click)="startPhotoEditing()"
+              *ngIf="!photoEditMode"
+            >
+              Update Photo
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <span
+            ><strong>{{ posts.length }}</strong> posts</span
+          >
+          <span><strong>—</strong> followers</span>
+          <span><strong>—</strong> following</span>
+        </div>
+
+        <div class="profile-bio">
+          <strong>{{ profile.fullName }}</strong>
+          <p *ngIf="profile.bio">{{ profile.bio }}</p>
+          <a
+            *ngIf="profile.website"
+            [href]="profile.website"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ profile.website }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="edit-profile-card" *ngIf="editMode">
+      <h3>Edit Profile</h3>
+
+      <form (ngSubmit)="saveProfile()">
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          [(ngModel)]="fullName"
+          maxlength="100"
+          required
+        />
+
+        <label for="bio">Bio</label>
+        <textarea
+          id="bio"
+          name="bio"
+          [(ngModel)]="bio"
+          rows="4"
+          maxlength="500"
+          placeholder="Write something about yourself"
+        ></textarea>
+
+        <label for="website">Website</label>
+        <input
+          id="website"
+          type="url"
+          name="website"
+          [(ngModel)]="website"
+          placeholder="https://example.com"
+        />
+
+        <div class="form-actions">
+          <button type="submit" class="save-button" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save Changes' }}
+          </button>
+
+          <button type="button" class="cancel-button" (click)="cancelEditing()" [disabled]="saving">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="photo-edit-card" *ngIf="photoEditMode">
+      <h3>Update Profile Photo</h3>
+
+      <form (ngSubmit)="updatePhoto()">
+        <label for="profileImageUrl">Profile Photo URL</label>
+        <input
+          id="profileImageUrl"
+          type="url"
+          name="profileImageUrl"
+          [(ngModel)]="profileImageUrl"
+          placeholder="Enter profile image URL"
+          required
+        />
+
+        <div class="form-actions">
+          <button type="submit" class="save-button" [disabled]="updatingPhoto">
+            {{ updatingPhoto ? 'Updating...' : 'Update Photo' }}
+          </button>
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="cancelPhotoEditing()"
+            [disabled]="updatingPhoto"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-posts-section">
+      <div class="posts-heading">
+        <i class="bi bi-grid-3x3"></i>
+        <span>POSTS</span>
+      </div>
+
+      <div *ngIf="postsLoading" class="posts-status">Loading your posts...</div>
+
+      <div *ngIf="postsErrorMessage" class="posts-status error">
+        {{ postsErrorMessage }}
+        <button type="button" (click)="loadMyPosts()">Retry</button>
+      </div>
+
+      <div class="posts-grid" *ngIf="!postsLoading && !postsErrorMessage && posts.length > 0">
+        <div class="post-grid-item" *ngFor="let post of posts" [routerLink]="['/post', post.id]">
+          <ng-container *ngIf="getCoverMedia(post) as media">
+            <img
+              *ngIf="!isVideo(media)"
+              [src]="media.mediaUrl"
+              [alt]="post.caption || 'User post'"
+              loading="lazy"
+            />
+
+            <div *ngIf="isVideo(media)" class="video-thumbnail">
+              <video [src]="media.mediaUrl" muted preload="metadata"></video>
+              <i class="bi bi-play-fill video-icon"></i>
+            </div>
+          </ng-container>
+
+          <div *ngIf="!post.media || post.media.length === 0" class="no-media">
+            <i class="bi bi-image"></i>
+          </div>
+
+          <div class="post-overlay">
+            <span *ngIf="post.media?.length > 1">
+              <i class="bi bi-images"></i>
+            </span>
+            <span *ngIf="isVideo(getCoverMedia(post))">
+              <i class="bi bi-play-fill"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!postsLoading && !postsErrorMessage && posts.length === 0" class="empty-posts">
+        <div class="empty-posts-icon">
+          <i class="bi bi-camera"></i>
+        </div>
+        <h3>No Posts Yet</h3>
+        <p>Your shared photos and videos will appear here.</p>
+      </div>
+    </div>
+  </ng-container>
+</section>

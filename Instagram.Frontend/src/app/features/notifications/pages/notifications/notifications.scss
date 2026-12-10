@@ -1,0 +1,294 @@
+
+.notifications-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  color: #262626;
+}
+
+.notifications-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+
+  h2 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.unread-counter {
+  background: #eaf4ff;
+  color: #0095f6;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notifications-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.notification-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-tabs {
+  display: flex;
+  gap: 20px;
+
+  button {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 17px 3px;
+    background: transparent;
+    color: #777;
+    font-weight: 600;
+    font-size: 14px;
+
+    span {
+      margin-left: 4px;
+      color: #0095f6;
+    }
+
+    &.active {
+      color: #0095f6;
+      border-bottom-color: #0095f6;
+    }
+  }
+}
+
+.mark-all-button {
+  border: 0;
+  background: transparent;
+  color: #0095f6;
+  font-size: 13px;
+  font-weight: 600;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &.unread {
+    background: #f4f9ff;
+  }
+}
+
+.notification-user {
+  flex-shrink: 0;
+
+  img,
+  .avatar-placeholder {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9e9e9;
+  color: #555;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  small {
+    display: block;
+    color: #999;
+    font-size: 11px;
+    margin-top: 5px;
+  }
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.read-button {
+  border: 0;
+  border-radius: 5px;
+  background: #eaf4ff;
+  color: #0095f6;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.read-indicator {
+  color: #999;
+  font-size: 11px;
+}
+
+.delete-button {
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 15px;
+  padding: 7px;
+
+  &:hover {
+    color: #dc3545;
+  }
+}
+
+.read-button:disabled,
+.delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 50px;
+  color: #777;
+  font-size: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 65px 20px;
+
+  i {
+    font-size: 45px;
+    color: #aaa;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  p {
+    color: #888;
+    font-size: 13px;
+  }
+}
+
+.feedback {
+  margin: 15px 20px 0;
+  padding: 11px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.error {
+  background: #fff0f0;
+  color: #dc3545;
+}
+
+.success {
+  background: #eaf7ef;
+  color: #198754;
+}
+
+@media (max-width: 576px) {
+  .notifications-page {
+    padding: 20px 10px;
+  }
+
+  .notifications-header {
+    align-items: flex-start;
+
+    h2 {
+      font-size: 21px;
+    }
+  }
+
+  .notification-toolbar {
+    padding: 0 10px;
+  }
+
+  .notification-tabs {
+    gap: 10px;
+
+    button {
+      font-size: 12px;
+    }
+  }
+
+  .mark-all-button {
+    font-size: 11px;
+  }
+
+  .notification-item {
+    gap: 9px;
+    padding: 14px 10px;
+  }
+
+  .notification-user img,
+  .notification-user .avatar-placeholder {
+    width: 38px;
+    height: 38px;
+  }
+
+  .notification-content p {
+    font-size: 12px;
+  }
+
+  .notification-actions {
+    gap: 4px;
+  }
+
+  .read-button {
+    padding: 6px;
+    font-size: 10px;
+  }
+}
