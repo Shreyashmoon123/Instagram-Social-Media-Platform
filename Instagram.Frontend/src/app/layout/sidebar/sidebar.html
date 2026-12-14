@@ -12,17 +12,17 @@
       <span>Search</span>
     </a>
 
-  <a routerLink="/explore" routerLinkActive="active" class="nav-item">
-  <i class="bi bi-compass"></i>
-  <span>Explore</span>
-</a>
+    <a routerLink="/explore" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-compass"></i>
+      <span>Explore</span>
+    </a>
 
     <a class="nav-item">
       <i class="bi bi-camera-reels"></i>
       <span>Reels</span>
     </a>
 
-    <a class="nav-item">
+    <a routerLink="/messages" routerLinkActive="active" class="nav-item">
       <i class="bi bi-chat-dots"></i>
       <span>Messages</span>
     </a>
@@ -45,6 +45,10 @@
   <a routerLink="/follow" class="nav-item">
     <i class="bi bi-people"></i>
     <span>Followers</span>
+  </a>
+  <a routerLink="/saved" routerLinkActive="active" class="nav-item">
+    <i class="bi bi-bookmark"></i>
+    <span>Saved</span>
   </a>
 
   <button type="button" class="nav-item logout-button" (click)="logout()">

@@ -1,0 +1,58 @@
+<div class="saved-page">
+  <div class="saved-header">
+    <div>
+      <span class="eyebrow">YOUR COLLECTION</span>
+      <h2>Saved Posts</h2>
+      <p>Your personal collection of saved moments.</p>
+    </div>
+
+    <div class="saved-count">
+      <i class="bi bi-bookmark-fill"></i>
+      {{ savedPosts.length }} Posts
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button type="button" (click)="loadSavedPosts()">Try again</button>
+  </div>
+
+  <div class="saved-grid" *ngIf="savedPosts.length > 0">
+    <article class="saved-card" *ngFor="let post of savedPosts">
+      <div class="saved-image">
+        <img [src]="getPostImage(post)" [alt]="post.caption || 'Saved post'" />
+
+        <span class="media-count" *ngIf="getMediaCount(post) > 1">
+          <i class="bi bi-images"></i>
+          {{ getMediaCount(post) }}
+        </span>
+
+        <div class="image-overlay">
+          <span>{{ post.userName }}</span>
+          <button
+            type="button"
+            (click)="unsavePost(post)"
+            [disabled]="removingPostId === post.postId"
+          >
+            <i class="bi bi-bookmark-x"></i>
+            {{ removingPostId === post.postId ? 'Removing...' : 'Unsave' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="saved-details">
+        <strong>{{ post.userName }}</strong>
+        <p>{{ post.caption || 'No caption' }}</p>
+        <small>Saved {{ post.savedAt | date: 'mediumDate' }}</small>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty-saved" *ngIf="!isLoading && !errorMessage && savedPosts.length === 0">
+    <div class="empty-icon">
+      <i class="bi bi-bookmark"></i>
+    </div>
+    <h3>Save the posts you love</h3>
+    <p>Posts you save will appear here. Only you can see what you've saved.</p>
+  </div>
+</div>

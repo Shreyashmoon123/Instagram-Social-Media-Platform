@@ -1,0 +1,196 @@
+<div class="messages-page">
+  <aside class="conversations-panel" [class.mobile-hidden]="selectedConversation">
+    <div class="sidebar-header">
+      <h2>Messages</h2>
+      <button
+        class="icon-button"
+        type="button"
+        title="New message"
+        (click)="showNewChat = !showNewChat"
+      >
+        <i class="bi bi-pencil-square"></i>
+      </button>
+    </div>
+
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input type="text" [(ngModel)]="searchText" placeholder="Search conversations" />
+    </div>
+
+    <section class="new-chat-panel" *ngIf="showNewChat">
+      <div class="new-chat-heading">
+        <h3>New message</h3>
+        <button type="button" class="close-button" (click)="showNewChat = false">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="user-search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          [ngModel]="userSearchText"
+          (ngModelChange)="onUserSearchChange($event)"
+          placeholder="Search username or name..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="search-hint" *ngIf="userSearchText.trim().length < 2">
+        Enter at least 2 characters to find people.
+      </div>
+
+      <div class="search-loading" *ngIf="isSearchingUsers">
+        <span class="small-spinner"></span>
+        Searching users...
+      </div>
+
+      <div class="user-results" *ngIf="!isSearchingUsers && searchResults.length">
+        <button
+          type="button"
+          class="user-result"
+          *ngFor="let user of searchResults"
+          (click)="startDirectChat(user)"
+          [disabled]="isCreatingChat"
+        >
+          <img [src]="getUserImage(user)" alt="" />
+          <span class="user-result-info">
+            <strong>{{ user.userName }}</strong>
+            <small>{{ user.fullName }}</small>
+          </span>
+          <span class="message-action">
+            {{ isCreatingChat ? 'Opening...' : 'Message' }}
+          </span>
+        </button>
+      </div>
+
+      <div
+        class="search-empty"
+        *ngIf="userSearchText.trim().length >= 2 && !isSearchingUsers && searchResults.length === 0"
+      >
+        No users found.
+      </div>
+
+      <div class="group-toggle">
+        <button type="button" class="text-button" (click)="showGroupForm = !showGroupForm">
+          <i class="bi bi-people"></i>
+          Create a group
+        </button>
+      </div>
+
+      <div class="group-form" *ngIf="showGroupForm">
+        <input type="text" [(ngModel)]="groupName" placeholder="Group name" />
+        <textarea
+          [(ngModel)]="groupMemberIds"
+          placeholder="Member GUIDs separated by commas"
+        ></textarea>
+        <button type="button" class="primary-button" (click)="createGroup()">Create group</button>
+      </div>
+    </section>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="empty-state" *ngIf="!isLoading && filteredConversations.length === 0">
+      <i class="bi bi-chat-square-text"></i>
+      <h3>No messages yet</h3>
+      <p>Start a conversation with someone.</p>
+    </div>
+
+    <div class="conversation-list">
+      <button
+        type="button"
+        class="conversation-item"
+        *ngFor="let conversation of filteredConversations"
+        [class.active]="selectedConversation?.id === conversation.id"
+        (click)="selectConversation(conversation)"
+      >
+        <img [src]="getConversationImage(conversation)" alt="" />
+        <div class="conversation-info">
+          <div class="conversation-top">
+            <strong>{{ getConversationName(conversation) }}</strong>
+            <span *ngIf="conversation.lastMessageAt">
+              {{ getMessageTime(conversation.lastMessageAt) }}
+            </span>
+          </div>
+          <div class="conversation-bottom">
+            <p>{{ conversation.lastMessage || 'Start a conversation' }}</p>
+            <span class="unread-count" *ngIf="conversation.unreadCount > 0">
+              {{ conversation.unreadCount }}
+            </span>
+          </div>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <main class="chat-panel" *ngIf="selectedConversation; else noChatSelected">
+    <header class="chat-header">
+      <button
+        type="button"
+        class="back-button"
+        (click)="selectedConversation = null; messages = []"
+      >
+        <i class="bi bi-arrow-left"></i>
+      </button>
+      <img [src]="getConversationImage(selectedConversation)" alt="" />
+      <div>
+        <h3>{{ getConversationName(selectedConversation) }}</h3>
+        <span>{{ selectedConversation.isGroup ? 'Group conversation' : 'Direct message' }}</span>
+      </div>
+    </header>
+
+    <section class="messages-list">
+      <div class="chat-empty" *ngIf="!isMessagesLoading && messages.length === 0">
+        <i class="bi bi-chat-heart"></i>
+        <p>No messages yet. Say hello!</p>
+      </div>
+
+      <div class="message-row" *ngFor="let message of messages" [class.mine]="message.isMine">
+        <div class="message-bubble">
+          <p>{{ message.isDeleted ? 'This message was deleted' : message.content }}</p>
+          <div class="message-meta">
+            <span>{{ getMessageTime(message.createdAt) }}</span>
+            <span *ngIf="message.editedAt && !message.isDeleted">Edited</span>
+          </div>
+          <div class="message-actions" *ngIf="message.isMine && !message.isDeleted">
+            <button type="button" title="Edit" (click)="editMessage(message)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button type="button" title="Delete" (click)="deleteMessage(message)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form class="message-composer" (ngSubmit)="sendMessage()">
+      <input
+        type="text"
+        name="messageText"
+        [(ngModel)]="messageText"
+        placeholder="Message..."
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="!messageText.trim() || isSending">
+        <i class="bi bi-send-fill"></i>
+        Send
+      </button>
+    </form>
+  </main>
+
+  <ng-template #noChatSelected>
+    <main class="no-chat-panel">
+      <div class="no-chat-content">
+        <i class="bi bi-send"></i>
+        <h2>Your messages</h2>
+        <p>Select a conversation or start a new one.</p>
+        <button type="button" class="primary-button" (click)="showNewChat = true">
+          Send message
+        </button>
+      </div>
+    </main>
+  </ng-template>
+</div>
